@@ -5,7 +5,7 @@ Labels: decision, research
 Feature #3 (price range) assumed a range tells first-time owners whether a quote is fair.
 
 ## Peer review
-@TeammateC opened https://repairpal.com/estimator and https://www.repairpal.com/faq (accessed 2026-12-05).
+Teammate C opened https://repairpal.com/estimator and https://www.repairpal.com/faq (accessed 2026-12-05).
 RepairPal says certified shops have their own parts pricing and labor rates, so quotes can differ
 from its estimate. Its certified shops honor its ranges, so the range is not neutral.
 
