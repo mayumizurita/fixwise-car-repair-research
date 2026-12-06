@@ -1,6 +1,6 @@
 # FixWise Research: Helping New Car Owners Make Repair Decisions
 
-Research date: December 5, 2026 · Research site: [`index.html`](index.html) · Decision issue: [#1](../../issues/1)
+Research date: December 5, 2026 · Research site: [`index.html`](index.html)
 
 ## Summary
 
@@ -79,7 +79,6 @@ Teammate C opened the RepairPal estimator page and challenged assumption #3. The
 - **Assumption questioned:** "A price range tells the user whether their quote is reasonable."
 - **What the peer found:** RepairPal's own page says certified shops may charge differently because of their own parts and labor rates. The same shops are part of RepairPal's business.
 - **Decision:** Label every price range with its publisher and that publisher's business model. Show "why your quote may differ." Never show a verdict such as "overpriced."
-- **Recorded in:** GitHub [issue #1](../../issues/1) (text also in [`ISSUE-price-range-decision.md`](ISSUE-price-range-decision.md))
 
 ### Team log
 
@@ -87,7 +86,7 @@ Teammate C opened the RepairPal estimator page and challenged assumption #3. The
 | --- | --- | --- | --- |
 | Teammate A | RepairPal and YourMechanic: business models and how quotes work | That every link in Part 1 opens and has an access date | Option A (Quote Checker) over option B |
 | Teammate B | NHTSA recalls; FTC and state rules on estimates; played the roleplay customer | The AI suggestions in Part 4 against the original sources | Putting the recall check as step 1 |
-| Teammate C | AAA survey on trust in repair shops | Peer review of assumption #3 | The "no verdict" price rule (GitHub issue #1) |
+| Teammate C | AAA survey on trust in repair shops | Peer review of assumption #3 | The "no verdict" price rule |
 
 ## Part 4: Checking AI suggestions against original sources
 
