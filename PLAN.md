@@ -57,7 +57,7 @@ Every task has an owner and a different reviewer.
 | Phone check of both versions (iPhone, Safari) | Mayumi Zurita | Jit Patel |
 | Shared parts: sample quotes, Saved checks sidebar, Clear history | Mayumi Zurita | Jit Patel |
 
-**Peer explains the task back:** Jit explains the customer task back in a GitHub issue *(link to be added)*. We had no classmate outside the team available, so a teammate acts as the peer.
+**Peer explains the task back:** Jit explains the customer task back in [issue #2](https://github.com/mayumizurita/fixwise-car-repair-research/issues/2). We had no classmate outside the team available, so a teammate acts as the peer.
 
 ## 4. AI review, checks and measuring
 
