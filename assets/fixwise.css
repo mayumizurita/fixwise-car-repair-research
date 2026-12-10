@@ -207,3 +207,53 @@ footer .wrap{padding-block:18px 28px}
 .hot-list p{width:100%;margin:0;font-weight:700;font-size:14px}
 @media(max-width:600px){.hot{display:none}.hot-list{display:flex}.carwrap{padding-bottom:0}}
 .hot-list .chip{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+
+/* ---- calmer layout: fewer boxes, more space ---- */
+.hero{padding:clamp(24px,5vw,64px) 0 clamp(16px,3vw,32px)}
+.hero .lead{font-size:19px}
+.start{margin:clamp(24px,4vw,48px) 0 8px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:0 32px}
+.door{background:none;box-shadow:none;border:0;border-radius:0;padding:14px 0}
+.door:hover b,.door:focus-visible b{color:var(--blue)}
+.door+.door{border-left:1px solid var(--line);padding-left:32px}
+@media(max-width:860px){.door+.door{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.how{margin:clamp(28px,4vw,48px) 0;gap:32px}
+.how h3{margin-top:4px}
+
+/* app pages: one surface, no nested boxes */
+main.panel{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:8px 0 0}
+.saved.panel{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none;padding:8px 0 8px 24px}
+@media(max-width:860px){.saved.panel{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}}
+.saved li{background:none;border-radius:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.saved ul{gap:0}
+.svc{box-shadow:none;border:1px solid var(--line);background:var(--panel-solid)}
+.svc:has(input:checked){border:2px solid var(--blue)}
+.qs{gap:0}
+.qs label{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 0}
+.range{background:none;border-radius:0;padding:4px 0 4px 16px;margin:14px 0}
+.summary{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0 0 8px}
+.summary>div{background:none;padding:0;border-radius:0}
+.causes{display:block;margin:4px 0}
+.causes li{background:none;border-radius:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.causes li p{margin:4px 0}
+.causes b{display:inline;margin:0 8px 0 6px}
+.safety{background:none;border-radius:0;padding:4px 0;margin:8px 0}
+.note-dx{background:none;padding:0;border-radius:0}
+.done{box-shadow:none;border:1px solid var(--line)}
+.done .causes li,.done .range{background:none}
+.urgent{background:none;border:0;border-left:4px solid var(--red);border-radius:0;padding:4px 0 4px 14px}
+.paths{background:none;padding:0;gap:0;border-bottom:1px solid var(--line);border-radius:0;display:flex}
+.paths button{border-radius:0;box-shadow:none!important;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 18px}
+.paths button[aria-pressed=true]{background:none;border-bottom-color:var(--ink)}
+.sec{padding:28px 0}
+.chip{background:transparent}
+/* repair list as calm rows instead of boxes */
+.services{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 32px}
+.svc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;align-items:baseline;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 4px 12px 34px;box-shadow:none}
+.svc:has(input:checked){border:0;border-bottom:1px solid var(--line);background:var(--blue-soft);border-radius:10px}
+.svc input{left:6px;top:15px}
+.svc .ico{position:static;font-size:17px;grid-row:1}
+.svc b{grid-column:2;font-size:16.5px;padding:0}
+.svc .meta{grid-column:3;grid-row:1;margin:0;flex-wrap:nowrap}
+.svc>span:not(.ico):not(.meta){grid-column:2/4}
+.svc .badge{font-size:11px}
+@media(max-width:420px){.svc .meta{grid-column:2/4;grid-row:auto}}

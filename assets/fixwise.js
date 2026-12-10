@@ -44,7 +44,7 @@ export function serviceOptionsHTML(name = "service") {
       <input type="radio" name="${name}" value="${s.id}">
       <span class="ico" aria-hidden="true">${s.icon}</span>
       <b>${esc(s.name)}</b><span>${esc(s.blurb)}</span>
-      <span class="meta"><span class="badge ${s.group}">${s.group === "major" ? "Major" : "Minor"}</span><span class="price">Sample quote ${money(quoteTotal(s))}</span></span></label>`).join("");
+      <span class="meta"><span class="badge ${s.group}">${s.group === "major" ? "Major" : "Minor"}</span><span class="price">${money(quoteTotal(s))}</span></span></label>`).join("");
 }
 
 // Picker: "What did you notice?" symptom buttons, Major/Minor filter, search box, then repair cards.
