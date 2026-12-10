@@ -61,11 +61,16 @@ Every task has an owner and a different reviewer.
 
 ## 4. AI review, checks and measuring
 
-**AI review, one decision at a time:** first decision is step by step (Version A) vs one page (Version B). We ask AI to review it against the research, read each suggestion, record what we kept or changed and why, and only then ask for code. *(Log to be filled in.)*
+**AI review, one decision at a time:** the first decision reviewed was step by step (Version A) vs one page (Version B). Claude (AI) reviewed it against the research on December 10, 2026. Mayumi read each suggestion and decided before asking for any code.
 
-| Decision | AI suggestion | Kept, changed or rejected | Why |
+| # | AI suggestion | Decision | Why |
 | --- | --- | --- | --- |
-| Step by step vs one page | *To fill in* | | |
+| 1 | Make A the main version: one decision per screen suits a stressed first-time owner, and the research chose the Guided Quote Checker. | Kept | *Reason to add* |
+| 2 | Show the urgency tag on the first screen in both versions so a "Safety: fix now" line isn't buried on B's long page. | Kept | *Reason to add* |
+| 3 | In A, add "Step 2 of 5" and a Back button that keeps answers. | Kept | *Reason to add* |
+| 4 | In B, add a short summary at the top (total, most urgent line) with links to each section. | Kept | *Reason to add* |
+| 5 | Use the same sample quotes, wording and save code in both versions so only the layout differs. | Kept | *Reason to add* |
+| 6 | Test with a timed task, "Find the most urgent line and save the check," on both versions; the faster one with fewer mistakes guides the launch choice. | Kept | *Reason to add* |
 
 **Real outside sources:** price ranges and repair explanations come from real, public sources (for example [RepairPal](https://repairpal.com/estimator), the [FTC](https://consumer.ftc.gov/articles/0211-auto-repair-basics) and [NHTSA](https://www.nhtsa.gov/recalls)), each shown with its publisher, how it makes money and the date we checked it. The quotes themselves stay fictional samples.
 
