@@ -1,6 +1,8 @@
 // FixWise shared code: sample quotes, rendering helpers, saving and the Saved checks sidebar.
 // Used by both Version A (step by step) and Version B (one page), so only the layout differs.
 
+import { SERVICES, SYMPTOMS } from "./services.js";
+
 const KEY = "fixwise:checks";
 const THEME_KEY = "fixwise:theme";
 
@@ -8,7 +10,7 @@ const SOURCE = {
   publisher: "RepairPal",
   url: "https://repairpal.com/estimator",
   business: "RepairPal earns money from a network of certified shops that agree to honor its ranges.",
-  checked: "checked Dec 9, 2026",
+  checked: "checked by our team in Dec 2026",
 };
 
 const FTC_QUESTIONS = [
@@ -16,66 +18,7 @@ const FTC_QUESTIONS = [
   { id: "written", text: "Can I get this estimate in writing, with the parts and labor listed?", why: "FTC Auto Repair Basics" },
 ];
 
-export const SERVICES = [
-  {
-    id: "front-brakes",
-    name: "Front brakes",
-    blurb: "Pads, rotors and a fluid flush",
-    lines: [
-      { name: "Front brake pads", parts: 150, labor: 110, urgency: "now",
-        why: "Pads are what stop the car. Fix now if you hear grinding or the shop measured them below the minimum. Ask to see the measurement." },
-      { name: "Front rotors (2)", parts: 240, labor: 160, urgency: "soon",
-        why: "Rotors are the discs the pads squeeze. Worn rotors can often be resurfaced instead of replaced. Ask which one they need." },
-      { name: "Brake fluid flush", parts: 30, labor: 90, urgency: "wait",
-        why: "Fresh fluid keeps brakes working well, but it is usually done on a schedule. Check your owner's manual for the interval." },
-    ],
-    ranges: [
-      { label: "Brake pad replacement", low: 335, high: 394, source: "https://repairpal.com/estimator/brake-pad-replacement-cost" },
-      { label: "Brake rotor replacement", low: 574, high: 698, source: "https://repairpal.com/estimator" },
-    ],
-    questions: [
-      { id: "pad-measure", text: "Can you show me the pad measurement or the worn pads?" },
-      { id: "resurface", text: "Can the rotors be resurfaced instead of replaced?" },
-    ],
-  },
-  {
-    id: "battery",
-    name: "Battery",
-    blurb: "New 12-volt battery and terminal cleaning",
-    lines: [
-      { name: "12-volt battery replacement", parts: 395, labor: 80, urgency: "soon",
-        why: "A weak battery can leave you stuck, but it rarely fails without warning. Ask for the battery test result before you pay." },
-      { name: "Battery terminal cleaning", parts: 5, labor: 35, urgency: "wait",
-        why: "Cleaning off corrosion helps the car start. It is quick and cheap to do yourself with a wire brush." },
-    ],
-    ranges: [
-      { label: "12-volt battery replacement", low: 456, high: 493, source: "https://repairpal.com/estimator" },
-    ],
-    questions: [
-      { id: "battery-test", text: "Can you show me the battery test result?" },
-      { id: "battery-warranty", text: "How long is the warranty on the new battery?" },
-    ],
-  },
-  {
-    id: "oil-change",
-    name: "Oil change",
-    blurb: "Oil and filter, plus a cabin air filter",
-    lines: [
-      { name: "Engine oil and filter change", parts: 105, labor: 65, urgency: "soon",
-        why: "Old oil wears the engine faster. Do it soon if you are at or past the mileage in your owner's manual." },
-      { name: "Cabin air filter", parts: 45, labor: 40, urgency: "wait",
-        why: "This filter cleans the air you breathe inside the car. It does not affect safety, so it can wait." },
-    ],
-    ranges: [
-      { label: "Engine oil and filter change", low: 160, high: 188, source: "https://repairpal.com/estimator" },
-      { label: "Cabin air filter replacement", low: 91, high: 114, source: "https://repairpal.com/estimator" },
-    ],
-    questions: [
-      { id: "oil-type", text: "Which oil type does my car need, and is that what you are using?" },
-      { id: "cabin-today", text: "Does the cabin air filter need to be done today?" },
-    ],
-  },
-];
+export { SERVICES, SYMPTOMS };
 
 export const URGENCY = {
   now: { label: "Safety: fix now", cls: "now", rank: 0 },
@@ -96,8 +39,56 @@ const stamp = (u) => `<span class="stamp ${URGENCY[u].cls}">${URGENCY[u].label}<
 // ---------- rendering helpers ----------
 export function serviceOptionsHTML(name = "service") {
   return SERVICES.map((s) => `
-    <label class="svc"><input type="radio" name="${name}" value="${s.id}">
-      <b>${esc(s.name)} (${money(quoteTotal(s))})</b><span>${esc(s.blurb)}</span></label>`).join("");
+    <label class="svc" data-group="${s.group}" data-symptoms="${s.symptoms.join(" ")}" data-search="${esc((s.name + " " + s.blurb + " " + s.lines.map((l) => l.name).join(" ")).toLowerCase())}">
+      <input type="radio" name="${name}" value="${s.id}">
+      <span class="ico" aria-hidden="true">${s.icon}</span>
+      <b>${esc(s.name)}</b><span>${esc(s.blurb)}</span>
+      <span class="meta"><span class="badge ${s.group}">${s.group === "major" ? "Major" : "Minor"}</span><span class="price">Sample quote ${money(quoteTotal(s))}</span></span></label>`).join("");
+}
+
+// Picker: "What did you notice?" symptom buttons, Major/Minor filter, search box, then repair cards.
+export function pickerHTML() {
+  return `<div class="picker">
+    <p class="pick-h" id="notice-h">What did you notice?</p>
+    <div class="chips" role="group" aria-labelledby="notice-h">
+      ${SYMPTOMS.map((y) => `<button type="button" class="chip" data-symptom="${y.id}" aria-pressed="false"><span aria-hidden="true">${y.icon}</span> ${esc(y.label)}</button>`).join("")}
+      <button type="button" class="chip" data-symptom="" aria-pressed="true">Show all repairs</button>
+    </div>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Major or minor">
+        <button type="button" data-group="" aria-pressed="true">All</button>
+        <button type="button" data-group="major" aria-pressed="false">Major</button>
+        <button type="button" data-group="minor" aria-pressed="false">Minor</button>
+      </div>
+      <label class="search"><span>Search repairs</span><input type="search" id="repair-search" placeholder="Try “brake” or “battery”" autocomplete="off"></label>
+    </div>
+    <p class="tag legend"><b>Major:</b> can leave you stranded or costs over $500. <b>Minor:</b> routine or under $500.</p>
+    <fieldset class="services" id="services"><legend>Pick the repair on your quote</legend>${serviceOptionsHTML()}</fieldset>
+    <p class="tag" id="match-count" role="status"></p>
+  </div>`;
+}
+
+export function setupPicker(root) {
+  root.insertAdjacentHTML("beforeend", pickerHTML());
+  const state = { symptom: "", group: "", q: "" };
+  const cards = [...root.querySelectorAll(".svc")];
+  const apply = () => {
+    let n = 0;
+    for (const c of cards) {
+      const show = (!state.symptom || c.dataset.symptoms.split(" ").includes(state.symptom))
+        && (!state.group || c.dataset.group === state.group)
+        && (!state.q || c.dataset.search.includes(state.q));
+      const checked = c.querySelector("input").checked;
+      c.hidden = !show && !checked;
+      if (show) n++;
+    }
+    root.querySelector("#match-count").textContent = n ? `${n} repair${n === 1 ? "" : "s"} shown` : "No repairs match. Try Show all repairs or a different word.";
+  };
+  const press = (sel, btn) => root.querySelectorAll(sel).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  root.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { state.symptom = b.dataset.symptom; press(".chip", b); apply(); }));
+  root.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => { state.group = b.dataset.group; press(".seg button", b); apply(); }));
+  root.querySelector("#repair-search").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); apply(); });
+  apply();
 }
 
 export function urgentHTML(s) {
@@ -119,6 +110,7 @@ export function quoteHTML(s) {
 }
 
 export function rangesHTML(s) {
+  if (!s.ranges.length) return `<p>We don't have a checked price range for this repair yet. Ask the shop for a written estimate with parts and labor listed.</p>`;
   return s.ranges.map((r) => `
     <div class="range">
       <div>${esc(r.label)}: <b>${money(r.low)}–${money(r.high)}</b></div>

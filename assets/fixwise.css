@@ -113,3 +113,25 @@ footer .wrap{padding-block:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 .tag{font-size:14px;color:var(--mute)}
 .saved .asked li{border:0;padding:2px 0;background:none;font-size:13.5px}
+
+/* repair picker */
+.picker{display:grid;gap:12px}
+.pick-h{font-weight:700;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--paper)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.search{display:grid;gap:4px;font-weight:600;font-size:14px;flex:1 1 220px}
+.search input{font:inherit;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.legend{margin:0}
+.svc[hidden]{display:none}
+.svc .ico{position:absolute;right:12px;top:10px;font-size:22px}
+.svc b{padding-right:28px}
+.svc .meta{display:flex;gap:8px;align-items:center;margin-top:6px;color:var(--ink);font-size:14px;font-weight:600}
+.badge{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:1px 7px;border-radius:3px;border:2px solid currentColor}
+.badge.major{color:var(--red)}.badge.minor{color:var(--wait)}
+.svc .meta{flex-wrap:wrap}.svc .price{white-space:nowrap}

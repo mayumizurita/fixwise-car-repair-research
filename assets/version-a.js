@@ -1,8 +1,8 @@
 // Version A: step by step. One decision per screen; Back keeps answers.
-import { init, serviceOptionsHTML, recallHTML, getService, quoteHTML, rangesHTML, questionsHTML, urgentHTML, saveCheck, confirmationHTML } from "./fixwise.js";
+import { init, setupPicker, recallHTML, getService, quoteHTML, rangesHTML, questionsHTML, urgentHTML, saveCheck, confirmationHTML } from "./fixwise.js";
 
 init();
-document.getElementById("services").insertAdjacentHTML("beforeend", serviceOptionsHTML());
+setupPicker(document.getElementById("picker"));
 document.getElementById("recall").innerHTML = recallHTML();
 const TOTAL = 5;
 let step = 1;

@@ -1,9 +1,9 @@
 // Version B: one page. Summary at the top with links down to each section.
-import { init, serviceOptionsHTML, recallHTML, getService, quoteHTML, rangesHTML, questionsHTML, urgentHTML, quoteTotal, money, saveCheck, confirmationHTML } from "./fixwise.js";
+import { init, setupPicker, recallHTML, getService, quoteHTML, rangesHTML, questionsHTML, urgentHTML, quoteTotal, money, saveCheck, confirmationHTML } from "./fixwise.js";
 
 init();
 const $ = (id) => document.getElementById(id);
-$("services").insertAdjacentHTML("beforeend", serviceOptionsHTML());
+setupPicker($("picker"));
 $("recall").innerHTML = recallHTML();
 
 const picked = () => document.querySelector('input[name="service"]:checked')?.value;
