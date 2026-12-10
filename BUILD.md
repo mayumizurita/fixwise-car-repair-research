@@ -44,14 +44,15 @@ One list in the browser's `localStorage` under the key `fixwise:checks`. Each sa
 | Phone size (375 px): no sideways scrolling, buttons at least 44 px tall | Automated test in a phone-sized browser | Pass |
 | Keyboard only: save and cancel Clear history without a mouse | Automated test | Pass |
 | Phone check on a real iPhone (Mayumi) | *To fill in* | *To fill in* |
-| Keyboard check by a person (Jit) | *To fill in* | *To fill in* |
-| Student outside the team tries both versions, no coaching | *To fill in* | *To fill in* |
+| Keyboard check by a person (Jit) | [Issue #4](https://github.com/mayumizurita/fixwise-car-repair-research/issues/4) | *Waiting on Jit* |
+| Student outside the team tries both versions, no coaching | [Issue #3](https://github.com/mayumizurita/fixwise-car-repair-research/issues/3) | *Waiting on a student* |
+| Phone-size screenshots (390 px browser, not a real phone) reviewed by Mayumi | Screenshots of both versions | Both work. The menu at the top takes three rows on a phone. |
 
 51 automated checks passed on December 10, 2026.
 
 ## Outside student test
 
-Task given to both versions, without coaching: "Your front brakes are grinding and the shop quoted about $780. Find the most urgent line and save the check. Then reload and find it again."
+Asked in [issue #3](https://github.com/mayumizurita/fixwise-car-repair-research/issues/3). Task given to both versions, without coaching: "Your front brakes are grinding and the shop quoted about $780. Find the most urgent line and save the check. Then reload and find it again."
 
 | | Version tried first | Time | Saved and found after reload? | Where they hesitated |
 | --- | --- | --- | --- | --- |
@@ -60,13 +61,13 @@ Task given to both versions, without coaching: "Your front brakes are grinding a
 
 ## Which version we would launch
 
-*To fill in after the outside student test.* The plan's AI review leaned toward Version A (one decision per screen for a stressed first-time owner), but the choice should come from what the student actually did.
+**Leaning toward Version A, step by step (tentative).** Mayumi prefers it because one decision per screen suits a stressed first-time owner, and it was the research team's original choice (the Guided Quote Checker). We will confirm or change this after the outside student test in issue #3.
 
 ## Team
 
 | Name | GitHub | Built | Checked someone else's work |
 | --- | --- | --- | --- |
 | Mayumi Zurita | [mayumizurita](https://github.com/mayumizurita) | FixWise Versions A and B, the homepage, the 15 sample quotes, saving and Saved checks | Retested Jit's AutoClarity fixes on [#2](https://github.com/Jit380/autoclarity-research/issues/2), [#4](https://github.com/Jit380/autoclarity-research/issues/4), [#5](https://github.com/Jit380/autoclarity-research/issues/5) and [#11](https://github.com/Jit380/autoclarity-research/issues/11) |
-| Jit Patel | [Jit380](https://github.com/Jit380) | [AutoClarity](https://jit380.github.io/autoclarity/), the team's chosen shared product | *To fill in:* keyboard check of FixWise, and [issue #2](https://github.com/mayumizurita/fixwise-car-repair-research/issues/2) |
+| Jit Patel | [Jit380](https://github.com/Jit380) | [AutoClarity](https://jit380.github.io/autoclarity/), the team's chosen shared product | Keyboard check of FixWise ([issue #4](https://github.com/mayumizurita/fixwise-car-repair-research/issues/4)) and plan check ([issue #2](https://github.com/mayumizurita/fixwise-car-repair-research/issues/2)), *pending* |
 
 AI (Claude) helped write the code and the automated checks. Mayumi chose the features, reviewed each preview before it went live, and decided what to keep.
