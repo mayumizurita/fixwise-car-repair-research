@@ -10,6 +10,7 @@ Research for a website that helps people who don't know much about cars make inf
 | [`version-a.html`](version-a.html) / [`version-b.html`](version-b.html) | The two versions of the app: step by step (A) and one page (B). Both have "I have a quote" and "No quote yet". |
 | [`research.html`](research.html) | The research site: all four parts with a marked-up sample quote. |
 | [`PLAN.md`](PLAN.md) | The plan: customer, user stories, team split, checks. |
+| [`BUILD.md`](BUILD.md) | Build A/B record: both live versions, setup, check results, launch choice, team. |
 | [`RESEARCH.md`](RESEARCH.md) | The full research write-up, readable right here on GitHub. |
 
 ## The research, by part
