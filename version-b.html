@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Version B: one page | FixWise</title>
-<meta name="description" content="FixWise helps first-time car owners understand a repair quote: what each line is, how urgent it is, and what to ask the shop.">
+<meta name="description" content="FixWise helps first-time car owners understand a repair quote, or figure out what to ask a shop before they have one.">
 <link rel="icon" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;100,700;100,800&display=swap">
 <link rel="stylesheet" href="assets/fixwise.css">
 <script>try{const t=localStorage.getItem("fixwise:theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head>
@@ -15,30 +15,33 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="40" height="40">FixWise</a>
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="42" height="42">FixWise</a>
     <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
       <a href="version-a.html">Version A: step by step</a>
       <a href="version-b.html" aria-current="page">Version B: one page</a>
-      <a href="index.html">Research</a>
+      <a href="research.html">Research</a>
       <button class="theme" id="theme" type="button" aria-pressed="false">Dark mode</button>
     </nav>
   </div>
 </header>
-<div class="demo-bar"><div class="wrap">Demo with sample quotes. FixWise explains quotes. It does not book repairs and is not paid by any shop.</div></div>
+<div class="wrap demo-bar">Demo with sample quotes. FixWise explains. It does not diagnose, book repairs, or get paid by any shop.</div>
 <div class="wrap layout">
-<main id="main">
-<h1>Check a repair quote on one page</h1>
-<p>Pick what you noticed or search for your repair. Everything shows below, with a summary at the top.</p>
+<main id="main" class="panel">
+<h1>Check your car repair on one page</h1>
+<div class="paths" role="group" aria-label="Where are you starting?">
+  <button type="button" data-path="quote" aria-pressed="true">I have a quote</button>
+  <button type="button" data-path="noquote" aria-pressed="false">No quote yet</button>
+</div>
 
-<h2>What's wrong with your car?</h2>
+<div class="path" data-path="quote">
+<h2>Which repair were you quoted?</h2>
 <div id="picker"></div>
-
 <div id="top-summary" hidden>
   <div class="urgent" id="urgent"></div>
   <dl class="summary" id="summary"></dl>
   <nav class="jump" aria-label="Jump to section"><a href="#sec-lines">Line by line</a><a href="#sec-price">Price range</a><a href="#sec-questions">Questions</a><a href="#sec-recall">Recall check</a><a href="#sec-save">Save</a></nav>
 </div>
-
 <section class="sec" id="sec-lines" aria-labelledby="hl"><h2 id="hl">Your quote, line by line</h2><div id="quote"><p class="tag">Pick a repair above to see each line.</p></div></section>
 <section class="sec" id="sec-price" aria-labelledby="hp"><h2 id="hp">Typical price range, and who publishes it</h2><div id="ranges"><p class="tag">Pick a repair above to see the range.</p></div></section>
 <section class="sec" id="sec-questions" aria-labelledby="hq"><h2 id="hq">Questions to ask the shop</h2><p>Tick any you have already asked. We save them with your check.</p><div id="questions"><p class="tag">Pick a repair above to see the questions.</p></div></section>
@@ -50,8 +53,25 @@
   <p class="err" id="err" role="alert"></p>
   <div id="confirmation"></div>
 </section>
+</div>
+
+<div class="path" data-path="noquote" hidden>
+<div id="symptoms"></div>
+<div id="nq-body" hidden>
+  <section class="sec" aria-labelledby="ns"><h2 id="ns">Safety first</h2><div id="safety"></div></section>
+  <section class="sec" aria-labelledby="nc"><h2 id="nc">Possible causes to ask a shop about</h2><div id="causes"></div></section>
+  <section class="sec" aria-labelledby="nt"><h2 id="nt">Tell the mechanic</h2><div id="tell"></div></section>
+  <section class="sec" aria-labelledby="nqh"><h2 id="nqh">Questions to ask when you call</h2><p>Tick any you have already asked.</p><div id="nq"></div></section>
+</div>
+<section class="sec" aria-labelledby="nsv">
+  <h2 id="nsv">Save your checklist</h2>
+  <button class="btn" type="button" id="nsave">Save my checklist</button>
+  <p class="err" id="nerr" role="alert"></p>
+  <div id="nconfirmation"></div>
+</section>
+</div>
 </main>
-<aside class="saved" aria-labelledby="saved-h">
+<aside class="saved panel" aria-labelledby="saved-h">
   <h2 id="saved-h">Saved checks</h2>
   <ul id="saved-list"></ul>
   <button class="btn ghost" id="clear-history" type="button">Clear history</button>
@@ -68,7 +88,8 @@
     </div>
   </form>
 </dialog>
-<footer><div class="wrap">FixWise by Mayumi Zurita (IS117). Price ranges from RepairPal, checked by our team in Dec 2026. Questions based on the <a href="https://consumer.ftc.gov/articles/0211-auto-repair-basics">FTC's Auto Repair Basics</a>. <a href="https://github.com/mayumizurita/fixwise-car-repair-research">Code on GitHub</a>.</div></footer>
+<footer><div class="wrap">FixWise by Mayumi Zurita (IS117). A demo with sample quotes: it explains, it does not diagnose, book repairs or get paid by shops. Price ranges from RepairPal, checked by our team in Dec 2026. Questions based on the <a href="https://consumer.ftc.gov/articles/0211-auto-repair-basics">FTC's Auto Repair Basics</a>. <a href="https://github.com/mayumizurita/fixwise-car-repair-research">Code on GitHub</a>.</div></footer>
+
 <script type="module" src="assets/version-b.js"></script>
 </body>
 </html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixWise Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap">
+<style>
+/* VOICE work: a student research write-up, scannable, every fact sourced
+   IDEA a shop repair order (carbon-copy work order) that FixWise marks up in red pen
+   PICTURE a large sample quote with parts/labor split, urgency stamps and questions in the margin
+   COLOUR white paper, work-order yellow #fff1a8, ink #15171a, safety red #d3261c, cobalt link #1446d6
+   TYPE Archivo condensed 800 for headings like stamped forms + Archivo text
+   LAYOUT title strip, then the marked-up quote full width; sections as bands with tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceae4);--mute:light-dark(#55585e,#a7a9ad);--paper:light-dark(#fff1a8,#2a2614);--line:light-dark(#d9d6cc,#34373c);--red:light-dark(#c8231a,#ff6b5e);--blue:light-dark(#1446d6,#8fb0ff);--soft:light-dark(#f5f4ef,#1a1d21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:75%;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:21px;margin-top:1.4em}
+p{max-width:68ch;margin:0 0 .9em}a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{font-weight:600;border-bottom:2px solid var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:600;font-size:13px;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--bg)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(34px,5vw,52px);margin:0}
+.top p{margin:6px 0 0;color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:600}
+.nav a{color:inherit;text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-color:var(--red);outline:none}
+</style>
+<header class="band top" style="padding-block:28px">
+  <div class="wrap">
+    <div>
+      <h1>FixWise research</h1>
+      <p>Helping first-time car owners decide what to do with a repair quote. Sources accessed December 5, 2026.</p>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="index.html">FixWise home</a><a href="version-a.html">Version A</a><a href="version-b.html">Version B</a><a href="#compare">1 Compare</a><a href="#customer">2 Customer</a><a href="#peer">3 Peer review</a><a href="#ai-check">4 AI check</a><a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--soft)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.ro{background:var(--paper);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:4px;padding:20px clamp(14px,2.4vw,28px);box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.ro-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px;font-stretch:75%;font-weight:800;font-size:22px}
+.ro-h small{font:400 13px Archivo,sans-serif;color:var(--mute);align-self:center}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:10px 0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+.line b{font-weight:600}.amt{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.kind{font-size:13px;color:var(--mute)}
+.note{grid-column:1/-1;color:var(--red);font-size:14.5px;font-style:italic;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.stamp{font-style:normal;font-stretch:75%;font-weight:800;font-size:13px;border:2px solid currentColor;border-radius:3px;padding:1px 6px;white-space:nowrap;transform:rotate(-2deg);display:inline-block}
+.stamp.now{color:var(--red)}.stamp.soon{color:light-dark(#9a5a00,#ffb54d)}.stamp.wait{color:light-dark(#2f6b2f,#7fd17f)}
+.total{display:flex;justify-content:space-between;padding-top:10px;font-weight:800;font-size:19px}
+.side h2{font-size:clamp(28px,3vw,38px)}
+.qs{background:var(--bg);border-left:4px solid var(--red);padding:14px 16px;margin:14px 0}
+.qs ol{margin:6px 0 0;padding-left:20px}.qs li{margin:4px 0}
+.tag{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" aria-label="Product idea">
+  <div class="wrap">
+    <div class="ro" role="figure" aria-label="Sample brake quote marked up by FixWise">
+      <div class="ro-h"><span>Repair order #4417: front brakes</span><small>Sample quote written for this research, not a real shop's</small></div>
+      <div class="line"><div><b>Front brake pads</b><div class="kind">Part</div></div><div class="amt">$95</div>
+        <div class="note"><span class="stamp now">Safety: fix now</span>Only if you hear grinding or the shop measured the pads below spec. Ask to see the measurement.</div></div>
+      <div class="line"><div><b>Front rotors (2)</b><div class="kind">Part</div></div><div class="amt">$180</div>
+        <div class="note"><span class="stamp soon">Soon</span>Ask whether they can be resurfaced instead of replaced.</div></div>
+      <div class="line"><div><b>Brake labor, 2.0 h × $140</b><div class="kind">Labor</div></div><div class="amt">$280</div>
+        <div class="note">Labor = hours × the shop's rate. Rates vary by shop, so prices differ for honest reasons.</div></div>
+      <div class="line"><div><b>Brake fluid flush</b><div class="kind">Service</div></div><div class="amt">$129</div>
+        <div class="note"><span class="stamp wait">Can wait?</span>Check your owner's manual for the interval at your mileage.</div></div>
+      <div class="line"><div><b>Shop supplies</b><div class="kind">Fee</div></div><div class="amt">$36</div></div>
+      <div class="line"><div><b>Wiper blades</b><div class="kind">Part + labor</div></div><div class="amt">$40</div>
+        <div class="note"><span class="stamp wait">Can wait</span>Easy to do yourself.</div></div>
+      <div class="total"><span>Total before tax</span><span class="amt">$760</span></div>
+    </div>
+    <div class="side">
+      <h2>One quote, explained line by line</h2>
+      <p>FixWise splits the quote into parts and labor, marks how urgent each line is, and gives the owner questions to ask the shop. It never says a price is "fair" or "overpriced." That rule came from our peer review.</p>
+      <div class="qs"><b>Before you approve, ask:</b>
+        <ol><li>Can you show me the worn part or the measurement?</li><li>Which lines are safety items and which can wait?</li><li>Can I get this written estimate signed?</li></ol></div>
+      <p class="tag">Step 1 on the site is a free recall check, because recall repairs cost owners nothing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <h2>Part 1: Two of three sites earn money when you book a repair</h2>
+    <p>Only the government site is neutral, and it covers just one thing: safety recalls. That leaves room for an explainer that sells nothing.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Site (accessed Dec 5, 2026)</th><th>What it does</th><th>Related business</th><th>Lesson for FixWise</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://repairpal.com/estimator">RepairPal Fair Price Estimator</a></td><td>Gives a price range by car and zip code, built from industry parts and labor data plus RepairPal's own labor-rate model.</td><td><b>A network of certified shops.</b> Those shops honor the range, and estimates are guaranteed for 30 days (<a href="https://www.repairpal.com/faq">FAQ</a>). Partners such as Consumer Reports and USAA send members to it.</td><td>A price range helps, but the site doesn't say whether you need the repair at all.</td></tr>
+        <tr><td><a href="https://www.yourmechanic.com/support">YourMechanic</a></td><td>Gives an instant quote with labor and parts listed separately. A mobile mechanic comes to you.</td><td><b>A mechanic marketplace.</b> The quote leads to a booking. Work carries a 12-month/12,000-mile warranty (<a href="https://why.yourmechanic.com/">source</a>).</td><td>Copy the parts/labor split, without the booking.</td></tr>
+        <tr><td><a href="https://www.nhtsa.gov/recalls">NHTSA Recalls</a></td><td>A VIN or plate search for unrepaired safety recalls from the last 15 calendar years (<a href="https://vinrcl.safercar.gov/vin/">VIN tool</a>).</td><td><b>None. It is a federal agency.</b> Carmakers supply the data, and dealers do the recall repair at no cost to the owner.</td><td>A free first step. Some "repairs" may be free recall work.</td></tr>
+      </tbody>
+    </table></div>
+    <style>.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}.pick{background:var(--paper);padding:2px 6px;border-radius:3px;font-weight:600}</style>
+    <div class="two">
+      <div>
+        <h3>Two ways to present it</h3>
+        <table class="stack"><thead><tr><th>Option</th><th>Strength</th><th>Risk</th></tr></thead><tbody>
+          <tr><td><span class="pick">A. Guided Quote Checker</span> (enter a quote, see each line explained, get questions to ask)</td><td>Fits the stressful moment people are actually in</td><td>Quote formats are messy</td></tr>
+          <tr><td>B. Learn-first library (glossary, maintenance schedules)</td><td>Simple, good for search</td><td>People read it too early, or never</td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <h3>Two possible customers</h3>
+        <table class="stack"><thead><tr><th>Customer</th><th>Situation</th><th>Needs most</th></tr></thead><tbody>
+          <tr><td><span class="pick">First-time owner</span> (student or new grad)</td><td>Has an $800 quote and no one to ask</td><td>To understand the quote and what's urgent</td></tr>
+          <tr><td>Busy parent</td><td>Needs the car for school runs</td><td>A fast "fix now or wait" call and one trusted shop</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <p style="margin-top:16px">We chose the first-time owner and option A. In a <a href="https://newsroom.aaa.com/2016/12/u-s-drivers-leery-auto-repair-shops/">2016 AAA survey</a>, Millennials were less likely than Baby Boomers to have a repair shop they trust (55% vs 76%).</p>
+  </div>
+</section>
+
+<section class="band" id="customer" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Part 2: Every feature starts from something we observed</h2>
+    <p><b>Customer:</b> a first-time owner, age 19–26, with a used car about 8 years old. <b>Task:</b> decide today whether to approve a front-brake quote for about $780.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Observation</th><th>Feature</th><th>Assumption</th><th>Test</th></tr></thead>
+      <tbody>
+        <tr><td>76% of drivers who distrust shops name unneeded services as a reason (<a href="https://newsroom.aaa.com/2016/12/u-s-drivers-leery-auto-repair-shops/">AAA 2016</a>)</td><td>Urgency stamps and 3 questions to ask</td><td>Users will actually ask the questions</td><td>5 classmates get a sample quote. Target: 3 of 5 would use a question.</td></tr>
+        <tr><td>YourMechanic lists labor and parts separately (<a href="https://www.yourmechanic.com/support">support</a>)</td><td>A line-by-line breakdown</td><td>Real quotes separate parts and labor</td><td>Collect 10 real quotes (personal details hidden) and count</td></tr>
+        <tr><td>RepairPal says shop prices differ from its estimate because of each shop's parts prices and labor rates (<a href="https://repairpal.com/estimator">estimator</a>)</td><td>A price range plus "why yours may differ"</td><td>A range calms people more than it confuses them</td><td>6 people compare a range with a single verdict</td></tr>
+        <tr><td>Recall repairs are free (<a href="https://www.nhtsa.gov/recalls">NHTSA</a>)</td><td>A recall check as step 1</td><td>Users can find their VIN in under 2 minutes</td><td>Time 5 people at their own cars</td></tr>
+        <tr><td>FTC: ask for a written estimate listing the problem, the parts, and the labor (<a href="https://consumer.ftc.gov/articles/0211-auto-repair-basics">FTC</a>)</td><td>A "Your rights" card linked to your state</td><td>New owners don't know they can ask for this</td><td>Ask 10 people one survey question</td></tr>
+      </tbody>
+    </table></div>
+    <style>.rp{border:2px dashed var(--red);padding:14px 18px;margin-top:20px;background:var(--bg)}.rp strong{color:var(--red)}.rp dl{margin:8px 0 0}.rp dt{font-weight:600;margin-top:8px}.rp dd{margin:2px 0 0}</style>
+    <div class="two">
+      <div class="rp">
+        <strong>Roleplayed, not a real interview.</strong> Teammate B played "Jordan, 21" to warm up our questions. Nothing here counts as evidence.
+        <dl>
+          <dt>What did you do with your last quote?</dt><dd>Roleplayed: "Googled the part, got lost in forums, then just paid."</dd>
+          <dt>What would make you trust a site?</dt><dd>Roleplayed: "Knowing they don't get paid by the shop."</dd>
+          <dt>Would you type in your quote?</dt><dd>Roleplayed: "Only if I can take a photo of it."</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Optional AI feature: Explain-my-quote</h3>
+        <p>The user uploads a photo of a quote, and AI explains each line in plain words. Guardrails: the AI never judges whether a price is fair, and every safety claim links to an official source.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="peer">
+  <div class="wrap">
+    <h2>Part 3: Peer review changed how we show prices</h2>
+    <p>Teammate C opened the <a href="https://repairpal.com/estimator">RepairPal estimator</a> and <a href="https://www.repairpal.com/faq">FAQ</a> and challenged assumption #3. The point: a range that the company's own certified shops honor is not a neutral benchmark. <b>Decision:</b> label every range with its publisher and how that publisher makes money, and never show a verdict.</p>
+    <h3>Who did what</h3>
+    <table class="stack"><thead><tr><th>Teammate</th><th>Researched</th><th>Checked</th><th>Helped decide</th></tr></thead><tbody>
+      <tr><td>Teammate A</td><td>RepairPal and YourMechanic</td><td>Every Part 1 link and its access date</td><td>Option A over B</td></tr>
+      <tr><td>Teammate B</td><td>NHTSA, the FTC, and state estimate rules; played the roleplay customer</td><td>AI suggestions against the sources</td><td>Recall check as step 1</td></tr>
+      <tr><td>Teammate C</td><td>AAA trust survey</td><td>Peer review of assumption #3</td><td>The "no verdict" price rule</td></tr>
+    </tbody></table>
+    <p class="tag" style="margin-top:8px">Teammate names are placeholders. Replace them with real names.</p>
+  </div>
+</section>
+
+<section class="band" id="ai-check" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Part 4: Four of five AI suggestions needed a fix</h2>
+    <p>The most common error was presenting a state-by-state rule or an old figure as one national fact. We put a claim on the site only after a teammate opens the original source and logs its link and date.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>AI suggestion</th><th>Original source</th><th>Result</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td>"A shop can never charge more than 10% above a written estimate."</td><td><a href="https://ag.state.mn.us/Consumer/Handbooks/Cars/CH10.asp">Minnesota</a>: generally 10%. <a href="https://orangecountyfl.net/Portals/0/Library/Open%20Government/docs/Motor%20Vehicle%20Tips%20FAQ-CERT.pdf">Florida</a>: $10 or 10%, max $100 over. <a href="https://www.atg.wa.gov/auto-repair">Washington</a>: 110% lien rule</td><td><b style="color:var(--red)">Wrong nationally</b></td><td>Link to the user's state instead</td></tr>
+        <tr><td>"NHTSA shows every recall ever issued for your car."</td><td><a href="https://vinrcl.safercar.gov/vin/">VIN tool</a>: only unrepaired recalls, last 15 years</td><td><b style="color:var(--red)">Wrong</b></td><td>Say "open recalls, last 15 years"</td></tr>
+        <tr><td>"RepairPal has over 4,000 certified shops."</td><td><a href="https://repairpal.com/Estimator">Estimator</a> says 3,800+. A <a href="https://repairpal.com/partners/sellcaradvisor">partner page</a> says 4,000+</td><td><b>Sources disagree</b></td><td>"About 3,800–4,000 (Dec 2026)"</td></tr>
+        <tr><td>"YourMechanic offers 500+ services."</td><td>From a <a href="https://www.ridester.com/?p=10402">third-party review</a>. The <a href="https://www.yourmechanic.com/city/commerce-city-co">company's own page</a> says 600+</td><td><b>Second-hand</b></td><td>Cite the company's page, with a date</td></tr>
+        <tr><td>"Two in three drivers don't trust repair shops (AAA)."</td><td><a href="https://newsroom.aaa.com/2016/12/u-s-drivers-leery-auto-repair-shops/">AAA, Dec 1, 2016</a></td><td><b>Correct</b></td><td>Always show the year</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Audio and transcript</h3>
+    <p>This site has no audio yet. If you record a 60-second walkthrough, post this script next to it as the transcript:</p>
+    <blockquote style="margin:0;padding:12px 18px;border-left:4px solid var(--ink);background:var(--bg);max-width:72ch">"FixWise helps first-time car owners make sense of a repair quote. Step one: check your VIN for free recall repairs on NHTSA's site. Step two: see each line of your quote split into parts and labor, in plain words, with an urgency tag. Step three: compare against price ranges, and always see who published them. Step four: take three questions to the shop, and ask for a written estimate. The rules on estimates vary by state, so we link to yours."</blockquote>
+  </div>
+</section>
+
+<footer class="band" id="sources" style="background:var(--ink);color:var(--bg)">
+  <div class="wrap">
+    <h2>Sources, all accessed December 5, 2026</h2>
+    <style>#sources a{color:inherit}#sources ul{columns:2 320px;padding-left:18px;margin:0}#sources li{margin:0 0 6px;break-inside:avoid}</style>
+    <ul>
+      <li><a href="https://repairpal.com/estimator">RepairPal Fair Price Estimator</a></li>
+      <li><a href="https://www.repairpal.com/faq">RepairPal FAQ</a></li>
+      <li><a href="https://repairpal.com/partners/sellcaradvisor">RepairPal partner page (SellCarAdvisor)</a></li>
+      <li><a href="https://www.yourmechanic.com/support">YourMechanic support</a></li>
+      <li><a href="https://why.yourmechanic.com/">why.yourmechanic.com</a></li>
+      <li><a href="https://www.yourmechanic.com/city/commerce-city-co">YourMechanic city page</a></li>
+      <li><a href="https://www.nhtsa.gov/recalls">NHTSA Recalls</a></li>
+      <li><a href="https://vinrcl.safercar.gov/vin/">NHTSA VIN lookup</a></li>
+      <li><a href="https://newsroom.aaa.com/2016/12/u-s-drivers-leery-auto-repair-shops/">AAA: Most U.S. Drivers Leery of Auto Repair Shops (2016)</a></li>
+      <li><a href="https://consumer.ftc.gov/articles/0211-auto-repair-basics">FTC: Auto Repair Basics</a></li>
+      <li><a href="https://ag.state.mn.us/Consumer/Handbooks/Cars/CH10.asp">Minnesota AG Car Handbook</a></li>
+      <li><a href="https://www.atg.wa.gov/auto-repair">Washington AG: Auto Repair</a></li>
+      <li><a href="https://orangecountyfl.net/Portals/0/Library/Open%20Government/docs/Motor%20Vehicle%20Tips%20FAQ-CERT.pdf">Orange County, FL: Motor Vehicle Repair FAQ</a></li>
+      <li><a href="https://www.ridester.com/?p=10402">Ridester: YourMechanic review (third-party)</a></li>
+    </ul>
+    <p style="margin-top:18px;opacity:.8">The sample repair order at the top was written for this research. It is not a real shop's quote.</p>
+  </div>
+</footer>
+
+</body>
+</html>

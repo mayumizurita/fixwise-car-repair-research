@@ -1,6 +1,6 @@
 # FixWise Research: Helping New Car Owners Make Repair Decisions
 
-Research date: December 5, 2026 · Research site: [`index.html`](index.html)
+Research date: December 5, 2026 · Research site: [`research.html`](research.html)
 
 ## Summary
 

@@ -6,7 +6,10 @@ Research for a website that helps people who don't know much about cars make inf
 
 | File | What it is |
 | --- | --- |
-| [`index.html`](index.html) | The research site: all four parts with a marked-up sample quote. Open it in a browser. |
+| [`index.html`](index.html) | The FixWise homepage: what the site does, a simple car you can tap, and the two ways to start. |
+| [`version-a.html`](version-a.html) / [`version-b.html`](version-b.html) | The two versions of the app: step by step (A) and one page (B). Both have "I have a quote" and "No quote yet". |
+| [`research.html`](research.html) | The research site: all four parts with a marked-up sample quote. |
+| [`PLAN.md`](PLAN.md) | The plan: customer, user stories, team split, checks. |
 | [`RESEARCH.md`](RESEARCH.md) | The full research write-up, readable right here on GitHub. |
 
 ## The research, by part

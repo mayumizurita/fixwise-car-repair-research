@@ -5,12 +5,48 @@
 const RP = (slug) => `https://repairpal.com/estimator/${slug}-cost`;
 
 export const SYMPTOMS = [
-  { id: "wont-start", label: "Won't start or starts slowly", icon: "🔑" },
-  { id: "brakes", label: "Grinding or squealing brakes", icon: "🛑" },
-  { id: "overheating", label: "Overheating or leaking coolant", icon: "🌡️" },
-  { id: "check-engine", label: "Check-engine light is on", icon: "⚠️" },
-  { id: "shaking", label: "Shakes, pulls or feels bouncy", icon: "〰️" },
-  { id: "routine", label: "Routine service", icon: "🧰" },
+  { id: "wont-start", label: "Won't start or starts slowly", icon: "🔑",
+    safety: { q: "Did the car shut off while you were driving?", stop: "Don't keep driving it. A car that shuts off while moving can lose power steering and brake assist. Get it towed to a shop." },
+    tell: ["What happens when you turn the key: a click, slow cranking, or nothing?", "Do the dashboard lights and headlights come on?", "Did a jump-start work, and how old is the battery?"] },
+  { id: "brakes", label: "Grinding or squealing brakes", icon: "🛑",
+    safety: { q: "Does the brake pedal sink toward the floor, or does the car pull hard to one side when braking?", stop: "Stop driving. Soft or uneven brakes are a safety problem. Get the car towed to a shop." },
+    tell: ["Is it a high squeal or a metal-on-metal grind?", "Does it happen every time you brake, or only sometimes?", "Has the brake warning light come on?"] },
+  { id: "overheating", label: "Overheating or leaking coolant", icon: "🌡️",
+    safety: { q: "Is the temperature gauge in the red, or is steam coming from under the hood?", stop: "Pull over and turn the engine off. Driving while overheating can ruin the engine. Don't open the hot radiator cap. Get it towed." },
+    tell: ["When does the gauge climb: in traffic, on the highway, or all the time?", "Have you seen a puddle under the front? What color is it?", "Have you been adding coolant? How often?"] },
+  { id: "check-engine", label: "Check-engine light is on", icon: "⚠️",
+    safety: { q: "Is the check-engine light flashing?", stop: "A flashing light means a serious problem that can damage the engine. Slow down, avoid the highway, and get it checked today." },
+    tell: ["Is the light steady or flashing?", "Did anything change: rough idle, less power, worse gas mileage?", "Did it come on after you got gas? A loose gas cap can turn it on."] },
+  { id: "shaking", label: "Shakes, pulls or feels bouncy", icon: "〰️",
+    safety: { q: "Is a tire visibly damaged, or does the steering wheel shake hard at highway speed?", stop: "Don't drive at highway speed. A damaged tire or loose part can fail suddenly. Get it checked before your next long drive." },
+    tell: ["When does it happen: at a stop, while braking, or at certain speeds?", "Does the car pull to one side on a straight road?", "Does it bounce more than usual over bumps?"] },
+  { id: "routine", label: "Routine service", icon: "🧰",
+    safety: { q: "Is any warning light on right now?", stop: "Tell the shop about the warning light, and pick the matching problem too. A warning light is more urgent than routine service." },
+    tell: ["Your car's mileage and when it was last serviced.", "What your owner's manual says is due at this mileage.", "Anything new you've noticed, even if small."] },
+];
+
+export const SIGNS = {
+  "front-brakes": "Squeals when braking. Grinding usually means the pads are worn through.",
+  alternator: "Battery light on while driving, dim lights, battery keeps dying.",
+  starter: "One click when you turn the key, but the dash lights still work.",
+  radiator: "Coolant leak under the front, temperature gauge climbing.",
+  "water-pump": "Leak near the front of the engine, sometimes a whining noise.",
+  struts: "Bouncy ride, nose dips when braking, uneven tire wear.",
+  "oxygen-sensor": "Steady check-engine light and worse gas mileage, car drives normally.",
+  "oil-change": "Due by mileage, or the oil-change light is on.",
+  battery: "Slow cranking, especially on cold mornings. Batteries often last 3 to 5 years.",
+  wipers: "Streaks, squeaks or skipping on the glass.",
+  "engine-air-filter": "Due by mileage. Very dirty filters can lower gas mileage a little.",
+  "cabin-air-filter": "Weak air from the vents or a musty smell.",
+  "spark-plugs": "Rough idle, shaking at stops, or a misfire code.",
+  alignment: "Car pulls to one side, steering wheel off-center.",
+  "check-engine-test": "The usual first step. The shop reads the code to find the cause.",
+};
+
+export const NOQUOTE_QUESTIONS = [
+  { id: "dx-fee", text: "Is there a fee to find the problem, and does it go toward the repair?", why: "FTC Auto Repair Basics" },
+  { id: "written", text: "Will you give me a written estimate with parts and labor before doing any work?", why: "FTC Auto Repair Basics" },
+  { id: "approval", text: "Will you call me for approval before doing any work that goes over the estimate?", why: "FTC Auto Repair Basics" },
 ];
 
 export const SERVICES = [
