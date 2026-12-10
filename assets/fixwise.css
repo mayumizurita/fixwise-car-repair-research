@@ -257,3 +257,13 @@ main.panel{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;bor
 .svc>span:not(.ico):not(.meta){grid-column:2/4}
 .svc .badge{font-size:11px}
 @media(max-width:420px){.svc .meta{grid-column:2/4;grid-row:auto}}
+/* phone menu */
+.menu-btn{display:none;font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel-solid);color:var(--ink);cursor:pointer}
+@media(max-width:700px){
+  .top .wrap{flex-wrap:wrap}
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:4px;padding:8px 0 4px}
+  .nav.open{display:flex}
+  .nav a{padding:12px 14px}
+  .nav .theme{align-self:flex-start;margin-top:6px}
+}
