@@ -65,12 +65,12 @@ Every task has an owner and a different reviewer.
 
 | # | AI suggestion | Decision | Why |
 | --- | --- | --- | --- |
-| 1 | Make A the main version: one decision per screen suits a stressed first-time owner, and the research chose the Guided Quote Checker. | Kept | *Reason to add* |
-| 2 | Show the urgency tag on the first screen in both versions so a "Safety: fix now" line isn't buried on B's long page. | Kept | *Reason to add* |
-| 3 | In A, add "Step 2 of 5" and a Back button that keeps answers. | Kept | *Reason to add* |
-| 4 | In B, add a short summary at the top (total, most urgent line) with links to each section. | Kept | *Reason to add* |
-| 5 | Use the same sample quotes, wording and save code in both versions so only the layout differs. | Kept | *Reason to add* |
-| 6 | Test with a timed task, "Find the most urgent line and save the check," on both versions; the faster one with fewer mistakes guides the launch choice. | Kept | *Reason to add* |
+| 1 | Make A the main version: one decision per screen suits a stressed first-time owner, and the research chose the Guided Quote Checker. | Kept | The site is easier to follow when it gives step-by-step rather than scrolling. |
+| 2 | Show the urgency tag on the first screen in both versions so a "Safety: fix now" line isn't buried on B's long page. | Kept | For first-time, inexperienced car owners it can be challenging to determine what is a major or minor issue. |
+| 3 | In A, add "Step 2 of 5" and a Back button that keeps answers. | Kept | When I tested Jit's Guided review, "Step 2 of 4" made me feel less lost, and Back kept my answers. |
+| 4 | In B, add a short summary at the top (total, most urgent line) with links to each section. | Kept | On Jit's dashboard I scrolled past folded sections on a phone. A summary with links fixes that. |
+| 5 | Use the same sample quotes, wording and save code in both versions so only the layout differs. | Kept | Use the same content in both versions to make the comparison fair. |
+| 6 | Test with a timed task, "Find the most urgent line and save the check," on both versions; the faster one with fewer mistakes guides the launch choice. | Kept | A number gives us real evidence for picking the launch version, not just opinions. |
 
 **Real outside sources:** price ranges and repair explanations come from real, public sources (for example [RepairPal](https://repairpal.com/estimator), the [FTC](https://consumer.ftc.gov/articles/0211-auto-repair-basics) and [NHTSA](https://www.nhtsa.gov/recalls)), each shown with its publisher, how it makes money and the date we checked it. The quotes themselves stay fictional samples.
 
