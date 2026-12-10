@@ -11,6 +11,7 @@ Research for a website that helps people who don't know much about cars make inf
 | [`research.html`](research.html) | The research site: all four parts with a marked-up sample quote. |
 | [`PLAN.md`](PLAN.md) | The plan: customer, user stories, team split, checks. |
 | [`BUILD.md`](BUILD.md) | Build A/B record: both live versions, setup, check results, launch choice, team. |
+| [`IMPROVE.md`](IMPROVE.md) | Improve record: classmate test of the launch version, the fix, and their retry. |
 | [`RESEARCH.md`](RESEARCH.md) | The full research write-up, readable right here on GitHub. |
 
 ## The research, by part
