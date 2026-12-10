@@ -6,8 +6,8 @@ Written December 10, 2026 from the shared [research](RESEARCH.md). Nothing is bu
 
 | Name | GitHub | Contribution to the plan |
 | --- | --- | --- |
-| Mayumi Zurita | [mayumizurita](https://github.com/mayumizurita) | Wrote this plan for her own FixWise version; owns Version A and the shared parts |
-| Jit Patel | [Jit380](https://github.com/Jit380) | Reviews FixWise Version A; explains the customer task back (peer check). Built the team's chosen product, [AutoClarity](https://jit380.github.io/autoclarity/) |
+| Mayumi Zurita | [mayumizurita](https://github.com/mayumizurita) | Wrote this plan for her own FixWise version; owns and builds both versions and the shared parts |
+| Jit Patel | [Jit380](https://github.com/Jit380) | Reviews both FixWise versions and runs the keyboard check; explains the customer task back (peer check). Built the team's chosen product, [AutoClarity](https://jit380.github.io/autoclarity/) |
 
 The team chose Jit's AutoClarity as the shared product ([selection issue #20](https://github.com/Jit380/autoclarity-research/issues/20)). FixWise is Mayumi's own version of the same customer task.
 
@@ -52,14 +52,14 @@ Every task has an owner and a different reviewer.
 | Task | Owner | Reviewer |
 | --- | --- | --- |
 | Version A: step by step (design, code, test) | Mayumi Zurita | Jit Patel |
-| Version B: one page (design, code, test) | *To decide* | *To decide* |
+| Version B: one page (design, code, test) | Mayumi Zurita | Jit Patel |
+| Keyboard check of both versions | Jit Patel | Mayumi Zurita |
+| Phone check of both versions (iPhone, Safari) | Mayumi Zurita | Jit Patel |
 | Shared parts: sample quotes, Saved checks sidebar, Clear history | Mayumi Zurita | Jit Patel |
 
 **Peer explains the task back:** Jit explains the customer task back in a GitHub issue *(link to be added)*. We had no classmate outside the team available, so a teammate acts as the peer.
 
 ## 4. AI review, checks and measuring
-
-*Draft. Items marked "To decide" wait for the team.*
 
 **AI review, one decision at a time:** first decision is step by step (Version A) vs one page (Version B). We ask AI to review it against the research, read each suggestion, record what we kept or changed and why, and only then ask for code. *(Log to be filled in.)*
 
@@ -69,9 +69,9 @@ Every task has an owner and a different reviewer.
 
 **Real outside sources:** price ranges and repair explanations come from real, public sources (for example [RepairPal](https://repairpal.com/estimator), the [FTC](https://consumer.ftc.gov/articles/0211-auto-repair-basics) and [NHTSA](https://www.nhtsa.gov/recalls)), each shown with its publisher, how it makes money and the date we checked it. The quotes themselves stay fictional samples.
 
-**Keyboard check** (*owner: to decide*): using only Tab, Shift+Tab, Enter and Space, pick a service, go through every step, tick a question, save, and clear history with the confirm box. Expected: every control is reachable in order, focus is always visible, and the confirm box can be cancelled with the keyboard.
+**Keyboard check** (Jit Patel): using only Tab, Shift+Tab, Enter and Space, pick a service, go through every step, tick a question, save, and clear history with the confirm box. Expected: every control is reachable in order, focus is always visible, and the confirm box can be cancelled with the keyboard.
 
-**Phone check** (*owner: to decide*, on an iPhone in Safari): run US-1 to US-3. Expected: no sideways scrolling, buttons are easy to tap, the Saved checks sidebar moves below the main content, and the saved check is still there after a reload.
+**Phone check** (Mayumi Zurita, on an iPhone in Safari): run US-1 to US-3. Expected: no sideways scrolling, buttons are easy to tap, the Saved checks sidebar moves below the main content, and the saved check is still there after a reload.
 
 **Protecting private data:** the site asks for no names, phone numbers, addresses, VINs or plates; users only pick a sample quote. Saved checks stay in the user's own browser (`localStorage`) and are never sent anywhere. The recall check is a link to NHTSA, so any VIN is typed on NHTSA's site, not ours. Clear history deletes everything we saved.
 
